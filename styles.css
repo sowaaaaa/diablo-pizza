@@ -1427,6 +1427,7 @@ img { max-width: 100%; display: block; }
   .tab-item.active { color: var(--orange); }
   .tab-icon-wrap { position: relative; display: inline-flex; }
   .tab-badge { position: absolute; top: -4px; right: -8px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: var(--radius-pill); background: var(--orange); color: #FFFFFF; font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .tab-badge[hidden] { display: none !important; }
 
   .toast-container { top: 12px; bottom: auto; left: 16px; right: 16px; transform: none; }
 }
