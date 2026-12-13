@@ -201,7 +201,7 @@ const DIABLO_DATA = {
       name: 'Классическая шаурма',
       desc: 'Цыплёнок, томаты, моцарелла и соус ранч',
       img: 'assets/images/dodster-classic.webp',
-      heroImg: 'assets/images/dodster-classic.webp',
+      heroImg: 'assets/images/dodster-classic-hero.webp',
       tag: { label: 'Хит', cls: 'tag-hit' },
       basePrice: 229,
       weight: 190,
