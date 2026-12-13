@@ -176,9 +176,9 @@ const DIABLO_DATA = {
     { id: 'red-onion', name: 'Красный лук', price: 59, color: '#9333EA', photo: 'assets/images/topping-red-onion.webp' },
     { id: 'pickles', name: 'Маринованные огурцы', price: 69, color: '#22C55E', photo: 'assets/images/topping-pickles.webp' },
     { id: 'brynza', name: 'Брынза', price: 89, color: '#CBD5E1', photo: 'assets/images/topping-brynza.webp' },
-    { id: 'cheese-border', name: 'Сырный бортик', price: 189, color: '#F59E0B', isBorder: true, art: 'cheese-border' },
-    { id: 'bacon', name: 'Бекон', price: 99, color: '#B91C1C', art: 'bacon' },
-    { id: 'bbq-drizzle', name: 'Соус барбекю', price: 59, color: '#78350F', art: 'bbq' }
+    { id: 'cheese-border', name: 'Сырный бортик', price: 189, color: '#F59E0B', isBorder: true, photo: 'assets/images/topping-cheese-border.webp' },
+    { id: 'bacon', name: 'Бекон', price: 99, color: '#B91C1C', photo: 'assets/images/topping-bacon.webp' },
+    { id: 'bbq-drizzle', name: 'Соус барбекю', price: 59, color: '#78350F', photo: 'assets/images/topping-bbq.webp' }
   ],
 
   dodstersMenu: [
