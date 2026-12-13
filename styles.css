@@ -997,48 +997,220 @@ img { max-width: 100%; display: block; }
 
 /* ==================== MOBILE APP MODE (<= 680px) ==================== */
 @media (max-width: 680px) {
-  body { padding-bottom: 132px; }
-  .container { padding: 0 16px; }
+  /* Mobile App Mode — Dodo Dark 2-Column Catalog (exact match to user's reference screenshot) */
+  body {
+    padding-bottom: 118px;
+    background: #0D0D10;
+    color: #FFFFFF;
+  }
+  .container { padding: 0 14px; }
   .site-header { display: none; }
-  .mobile-app-header { display: block; }
+  .mobile-app-header {
+    display: block;
+    background: #0D0D10;
+    padding: 10px 14px 4px;
+  }
+  .mobile-brand-row {
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .mobile-brand-mini span { color: #FFFFFF; font-size: 17px; }
+  .mobile-delivery-toggle.liquid-glass {
+    background: #1C1C21;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+  }
+  .mobile-delivery-toggle .segmented-thumb {
+    background: #FFFFFF;
+  }
+  .mobile-delivery-toggle .segmented-btn { color: rgba(255, 255, 255, 0.68); }
+  .mobile-delivery-toggle .segmented-btn.active { color: #111116; }
 
-  .sticky-nav { top: 8px; }
-  .sticky-nav-dock { height: 48px; padding: 0 10px; }
+  .mobile-address-bar.liquid-glass {
+    background: #18181D;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: none;
+    color: #FFFFFF;
+  }
+
+  .sticky-nav { top: 0; padding: 6px 0; background: rgba(13, 13, 16, 0.88); backdrop-filter: blur(18px); }
+  .sticky-nav-dock {
+    height: 44px;
+    padding: 0;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
   .sticky-mini-logo, .nav-cart-btn { display: none !important; }
-  .nav-links { gap: 6px; }
-  .nav-link { padding: 6px 14px; font-size: 13.5px; }
+  .nav-links { gap: 8px; }
+  .nav-link {
+    padding: 7px 16px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.72);
+    background: transparent;
+  }
+  .nav-link.active {
+    background: #FFFFFF;
+    color: #111116;
+  }
 
-  .story-card { flex: 0 0 124px; height: 152px; border-radius: 17px; }
-  .story-card-inner { border-radius: 14px; padding: 9px; }
+  /* Stories & Popular on dark app canvas */
+  .stories-section { padding: 8px 0 12px; }
+  .story-card { flex: 0 0 116px; height: 144px; border-radius: 17px; }
+  .story-card-inner { border-radius: 14px; padding: 9px; border-color: #0D0D10; }
   .story-card-badge { display: none; }
   .story-card-title { font-size: 12px; }
 
-  .section-title { font-size: 24px; }
-  .section-title-sm { font-size: 19px; }
-  .section-sub { font-size: 13.5px; }
+  .popular-section { padding: 4px 0 16px; }
+  .section-title { font-size: 23px; color: #FFFFFF; }
+  .section-title-sm { font-size: 18px; color: #FFFFFF; }
+  .section-sub { font-size: 13px; color: rgba(255, 255, 255, 0.58); }
 
-  .popular-card { flex: 0 0 226px; padding: 11px 13px; }
-  .popular-card img { width: 60px; height: 60px; }
+  .popular-card {
+    flex: 0 0 218px;
+    padding: 10px 12px;
+    background: #1C1C22;
+    box-shadow: none;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .popular-card img { width: 58px; height: 58px; }
+  .popular-name { color: #FFFFFF; }
+  .popular-price { color: rgba(255, 255, 255, 0.65); }
 
-  .builder-hero-card { padding: 20px; min-height: auto; border-radius: 22px; }
-  .builder-hero-copy h3 { font-size: 20px; }
-  .builder-hero-copy p { font-size: 13px; margin-bottom: 14px; }
-  .builder-hero-visual { width: 118px; height: 118px; }
-  .split-disc { width: 114px; height: 114px; }
+  /* Filter pills matching dark Dodo app */
+  .filter-pills { gap: 7px; }
+  .filter-pill {
+    background: #1D1D23;
+    color: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+  .filter-pill.active {
+    background: #FFFFFF;
+    color: #111116;
+  }
+
+  /* Builders Hero Cards adapted to Dark App */
+  .builders-section { padding: 6px 0 20px; }
+  .builder-hero-card {
+    padding: 18px;
+    min-height: auto;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .builder-card-pizza { background: linear-gradient(135deg, #271C16 0%, #1C1716 100%); }
+  .builder-card-dodster { background: linear-gradient(135deg, #1E1F27 0%, #17181E 100%); }
+  .builder-hero-copy h3 { font-size: 19px; color: #FFFFFF; }
+  .builder-hero-copy p { font-size: 12.5px; margin-bottom: 12px; color: rgba(255, 255, 255, 0.68); }
+  .hero-pill { background: rgba(255, 105, 0, 0.2); color: #FF944D; }
+  .hero-pill-dark { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+  .builder-hero-visual { width: 112px; height: 112px; }
+  .split-disc { width: 108px; height: 108px; }
   .floating-badge, .mini-layer-chips { display: none; }
-  .dodster-hero-img { width: 118px; height: 118px; }
+  .dodster-hero-img { width: 110px; height: 110px; }
 
-  /* Horizontal App Product Cards */
-  .product-grid { grid-template-columns: 1fr; gap: 18px; }
-  .product-card { flex-direction: row; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
-  .product-card-top { display: contents; }
-  .product-img-wrap { width: 122px; height: 122px; flex-shrink: 0; margin-bottom: 0; }
-  .product-mobile-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  .product-title { font-size: 17px; margin-bottom: 4px; }
-  .product-desc { font-size: 12.5px; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .product-card-bottom { justify-content: flex-start; gap: 10px; }
+  /* === DODO APP 2-COLUMN OVERSIZED-PIZZA CATALOG CARDS (EXACT MATCH TO SCREENSHOT 2!) === */
+  .menu-section { padding: 14px 0 24px; }
+  .section-head { margin-bottom: 14px; }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 12px;
+  }
+
+  .product-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .product-card-top { display: flex; flex-direction: column; height: 100%; }
+
+  .product-img-wrap {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 10px;
+    border-radius: 20px;
+    background: #202026;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Iconic Dodo offset-cropped pizza inside square dark card */
+  #pizzasGrid .product-img-wrap img {
+    width: 112%;
+    height: 112%;
+    max-width: none;
+    object-fit: contain;
+    transform: translate(9%, -7%);
+  }
+  #pizzasGrid .product-split-thumb {
+    width: 108%;
+    height: 108%;
+    transform: translate(8%, -6%);
+  }
+  #dodstersGrid .product-img-wrap img {
+    width: 90%;
+    height: 90%;
+  }
+
+  /* Tilted vibrant badge sticker at top-left (like 'best price' / 'hit' in reference!) */
+  .product-tag {
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    transform: rotate(-5deg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  }
+  .tag-hit { background: #FF6FA8; color: #FFFFFF; }
+  .tag-spicy { background: #FF4D4F; color: #FFFFFF; }
+  .tag-new { background: #22C55E; color: #FFFFFF; }
+  .tag-builder { background: #FF6900; color: #FFFFFF; }
+
+  .product-mobile-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 2px;
+  }
+  .product-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  /* Clean compact catalog card (hide long 3-line prose like Dodo's 2-col app grid) */
+  .product-desc { display: none; }
+
+  .product-card-bottom {
+    justify-content: flex-start;
+    margin-top: auto;
+  }
   .product-price { display: none; }
-  .btn-dodo-soft { padding: 7px 16px; font-size: 14px; }
+  .btn-dodo-soft {
+    padding: 7px 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    background: #24242B;
+    color: #FFFFFF;
+  }
+  .btn-dodo-soft:active { background: #32323C; }
+
+  /* Minimal Dark Footer on Mobile */
+  .site-footer {
+    background: #131318;
+    border-top-color: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+  }
+  .footer-brand-line span, .footer-links, .footer-copy { color: rgba(255, 255, 255, 0.52); }
 
   /* ===== MOBILE FULL-BLEED LIQUID GLASS PRODUCT SCREEN (PIZZA & DODSTER) ===== */
   .modal-backdrop { padding: 0; align-items: flex-end; }
@@ -1107,15 +1279,16 @@ img { max-width: 100%; display: block; }
   .mobile-sticky-title strong { font-weight: 900; }
   .mobile-sticky-title span { font-size: 14.5px; opacity: 0.85; font-weight: 700; }
 
-  /* Sticky Hero Product Image that blurs smoothly underneath the scrolling Liquid Glass controls! */
+  /* Single Full-Screen Seamless Sticky Hero Photo — blurs smoothly underneath Liquid Glass controls (ZERO split!) */
   .mobile-sticky-hero {
     position: sticky;
     top: 0;
     z-index: 1;
     width: 100%;
-    height: 51vh;
-    min-height: 375px;
-    max-height: 470px;
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    margin-bottom: -47dvh;
     padding: 0;
     overflow: hidden;
     background: transparent;
@@ -1126,7 +1299,7 @@ img { max-width: 100%; display: block; }
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(22, 16, 12, var(--hero-dim, 0));
+    background: rgba(24, 18, 13, var(--hero-dim, 0));
     backdrop-filter: blur(var(--hero-blur, 0px));
     -webkit-backdrop-filter: blur(var(--hero-blur, 0px));
     pointer-events: none;
@@ -1139,66 +1312,47 @@ img { max-width: 100%; display: block; }
 
   .modal-glass-pizza .pizza-stage {
     width: 100%;
-    height: 100%;
+    height: 55dvh;
+    min-height: 390px;
     align-items: flex-end;
-    padding-bottom: 34px;
+    padding-bottom: 24px;
   }
 
-  /* Dramatic Edge-to-Edge Pizza Zoom anchored near bottom crust (never clips bottom!) */
+  /* Larger dramatic Edge-to-Edge Pizza Zoom anchored near bottom crust (matching Dodo Screenshots 3 & 4!) */
   .modal-glass-pizza .pizza-stage-img {
-    width: 90vw;
-    height: 90vw;
-    max-width: 396px;
-    max-height: 396px;
+    width: 98vw;
+    height: 98vw;
+    max-width: 440px;
+    max-height: 440px;
     transform-origin: 50% 90%;
-    filter: drop-shadow(0 18px 26px rgba(40, 22, 8, 0.32));
+    filter: drop-shadow(0 20px 30px rgba(40, 22, 8, 0.34));
   }
-  .modal-glass-pizza .pizza-stage-img.size-25 { transform: scale(0.92) rotate(-4deg); }
-  .modal-glass-pizza .pizza-stage-img.size-30 { transform: scale(1.12) rotate(0deg); }
-  .modal-glass-pizza .pizza-stage-img.size-35 { transform: scale(1.32) rotate(4deg); }
-  .modal-glass-pizza .pizza-stage-img.dough-thin.size-30 { transform: scale(1.04) rotate(-2deg); }
-  .modal-glass-pizza .pizza-stage-img.dough-thin.size-35 { transform: scale(1.22) rotate(2deg); }
+  .modal-glass-pizza .pizza-stage-img.size-25 { transform: scale(0.95) rotate(-4deg); }
+  .modal-glass-pizza .pizza-stage-img.size-30 { transform: scale(1.16) rotate(0deg); }
+  .modal-glass-pizza .pizza-stage-img.size-35 { transform: scale(1.36) rotate(4deg); }
+  .modal-glass-pizza .pizza-stage-img.dough-thin.size-30 { transform: scale(1.09) rotate(-2deg); }
+  .modal-glass-pizza .pizza-stage-img.dough-thin.size-35 { transform: scale(1.26) rotate(2deg); }
 
-  .modal-glass-pizza .pizza-slice-overlay {
-    width: 88vw;
-    height: 88vw;
-    max-width: 390px;
-    max-height: 390px;
-    opacity: 0.36;
-  }
-  .modal-glass-pizza .pizza-slice-overlay.size-25 { transform: scale(0.92) rotate(-4deg); }
-  .modal-glass-pizza .pizza-slice-overlay.size-30 { transform: scale(1.14) rotate(0deg); }
-  .modal-glass-pizza .pizza-slice-overlay.size-35 { transform: scale(1.36) rotate(4deg); }
-  .modal-glass-pizza .pizza-slice-overlay.dough-thin.size-30 { transform: scale(1.06) rotate(-2deg); }
-  .modal-glass-pizza .pizza-slice-overlay.dough-thin.size-35 { transform: scale(1.26) rotate(2deg); }
-
-  .modal-glass-pizza .slices-indicator-row {
-    display: flex;
-    width: fit-content;
-    margin: -10px auto 16px;
-    background: rgba(28, 22, 18, 0.34);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: rgba(255, 255, 255, 0.92);
-  }
+  .modal-glass-pizza .slices-indicator-row { display: none; }
 
   .modal-glass-dodster .dodster-base-desc,
   .modal-glass-dodster .stage-live-pills { display: none; }
 
   .modal-glass-pizza .pizza-cheese-halo {
-    width: 82vw;
-    height: 82vw;
-    max-width: 374px;
-    max-height: 374px;
+    width: 96vw;
+    height: 96vw;
+    max-width: 432px;
+    max-height: 432px;
+    transform-origin: 50% 90%;
   }
-  .modal-glass-pizza .pizza-cheese-halo.size-25 { transform: scale(0.92); }
-  .modal-glass-pizza .pizza-cheese-halo.size-30 { transform: scale(1.12); }
-  .modal-glass-pizza .pizza-cheese-halo.size-35 { transform: scale(1.28); }
+  .modal-glass-pizza .pizza-cheese-halo.size-25 { transform: scale(0.95); }
+  .modal-glass-pizza .pizza-cheese-halo.size-30 { transform: scale(1.16); }
+  .modal-glass-pizza .pizza-cheese-halo.size-35 { transform: scale(1.36); }
 
-  /* Full-bleed Mobile Dodster Hero Photo (Image 5 match!) */
+  /* Full-bleed Mobile Shawarma Hero Photo */
   .modal-glass-dodster .dodster-stage {
-    min-height: 100%;
-    height: 100%;
+    min-height: 55dvh;
+    height: 55dvh;
     padding: 0;
   }
   .modal-glass-dodster .dodster-stage-img,
@@ -1212,20 +1366,20 @@ img { max-width: 100%; display: block; }
     height: 100%;
     object-fit: cover;
     object-position: center;
-    -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
     transition: transform 0.32s var(--ease-spring);
   }
-  .modal-glass-dodster .dodster-mobile-hero-photo.size-double { transform: scale(1.08); }
 
-  /* Floating white 'Изменить состав' pill tucked under rim (Images 2–5) */
+  /* Floating white 'Изменить состав' pill tucked under rim */
   .mobile-edit-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     position: absolute;
     right: 16px;
-    bottom: 14px;
+    top: calc(53dvh - 38px);
+    bottom: auto;
     z-index: 8;
     padding: 9px 15px;
     border-radius: var(--radius-pill);
@@ -1330,23 +1484,25 @@ img { max-width: 100%; display: block; }
     color: var(--text);
   }
 
-  /* Liquid Glass Ingredients Overlay Container gliding over blurred hero */
+  /* Seamless Liquid Glass Flow — ZERO boxed border or split divider over the hero photo! */
   .glass-ingredients-zone {
-    margin-top: 14px;
-    padding: 18px 14px;
-    border-radius: 26px;
-    background: rgba(34, 26, 20, 0.28);
-    backdrop-filter: blur(24px) saturate(165%);
-    -webkit-backdrop-filter: blur(24px) saturate(165%);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    box-shadow: 0 18px 42px rgba(24, 16, 8, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    margin-top: 8px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
+    box-shadow: none;
   }
 
   .modal-glass-pizza .ing-chip,
   .modal-glass-dodster .ing-chip,
   .modal-glass-dodster .choice-pill {
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(28, 22, 18, 0.32);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     color: #FFFFFF;
   }
   .modal-glass-pizza .ing-chip-x,
@@ -1424,9 +1580,11 @@ img { max-width: 100%; display: block; }
     z-index: 65;
     border-radius: var(--radius-pill);
     padding: 7px 6px;
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(26, 26, 32, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
   }
-  .tab-item { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 700; color: var(--text-muted); padding: 4px 0; }
+  .tab-item { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 700; color: rgba(255, 255, 255, 0.56); padding: 4px 0; }
   .tab-item.active { color: var(--orange); }
   .tab-icon-wrap { position: relative; display: inline-flex; }
   .tab-badge { position: absolute; top: -4px; right: -8px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: var(--radius-pill); background: var(--orange); color: #FFFFFF; font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center; }

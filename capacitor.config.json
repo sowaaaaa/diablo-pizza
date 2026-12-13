@@ -3,15 +3,15 @@
   "appName": "ДИАБЛО",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#FFFFFF",
+    "backgroundColor": "#0D0D10",
     "allowMixedContent": false,
     "adjustMarginsForEdgeToEdge": "force"
   },
   "plugins": {
     "StatusBar": {
       "overlaysWebView": false,
-      "style": "LIGHT",
-      "backgroundColor": "#FFFFFF"
+      "style": "DARK",
+      "backgroundColor": "#0D0D10"
     }
   }
 }

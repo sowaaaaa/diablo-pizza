@@ -133,10 +133,10 @@
         ticking = true;
         requestAnimationFrame(() => {
           const y = dialogEl.scrollTop;
-          const progress = Math.min(1, Math.max(0, (y - 20) / 170));
-          dialogEl.style.setProperty('--hero-blur', `${(progress * 24).toFixed(1)}px`);
-          dialogEl.style.setProperty('--hero-dim', (progress * 0.24).toFixed(3));
-          dialogEl.style.setProperty('--title-opacity', progress > 0.28 ? Math.min(1, (progress - 0.28) / 0.35).toFixed(2) : '0');
+          const progress = Math.min(1, Math.max(0, (y - 16) / 160));
+          dialogEl.style.setProperty('--hero-blur', `${(progress * 34).toFixed(1)}px`);
+          dialogEl.style.setProperty('--hero-dim', (progress * 0.26).toFixed(3));
+          dialogEl.style.setProperty('--title-opacity', progress > 0.25 ? Math.min(1, (progress - 0.25) / 0.35).toFixed(2) : '0');
           dialogEl.style.setProperty('--edit-pill-opacity', Math.max(0, 1 - y / 45).toFixed(2));
           ticking = false;
         });
