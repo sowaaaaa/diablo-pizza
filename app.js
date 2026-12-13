@@ -440,10 +440,6 @@
     }
     img.className = `pizza-stage-img size-${size} dough-${activeDough}`;
 
-    const sliceSvg = $('#pizzaSliceLines');
-    renderSliceLines(sliceSvg, slices);
-    sliceSvg.setAttribute('class', `pizza-slice-overlay size-${size} dough-${activeDough}`);
-
     // Cheese border halo
     const halo = $('#pizzaCheeseHalo');
     const hasCheeseBorder = activeDough === 'traditional' && addons.has('cheese-border');
