@@ -1324,48 +1324,64 @@ img { max-width: 100%; display: block; }
     z-index: 6;
   }
 
-  /* Show crisp Liquid Glass 25 / 30 / 35 cm size rings on mobile, hide desktop-only floating pills */
+  /* Dodo-style oversized centered pizza + bottom-arc dashed 25 / 30 / 35 cm guides */
   .modal-glass-pizza .stage-live-pills { display: none; }
 
   .modal-glass-pizza .pizza-stage {
     width: 100%;
-    height: 55dvh;
-    min-height: 404px;
+    height: 56dvh;
+    min-height: 420px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px 0 14px;
+    padding: 0 0 66px;
   }
 
   .modal-glass-pizza .size-ring {
     display: flex;
+    align-items: flex-end;
+    justify-content: center;
     z-index: 1;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: none;
+    overflow: visible;
+  }
+  .modal-glass-pizza .size-ring::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(255, 255, 255, 0.42);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 58%, rgba(0, 0, 0, 0.45) 72%, #000 86%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, transparent 58%, rgba(0, 0, 0, 0.45) 72%, #000 86%, #000 100%);
+    pointer-events: none;
   }
   .modal-glass-pizza .size-ring span {
-    margin-top: -21px;
+    position: relative;
+    z-index: 2;
+    margin-top: 0;
+    margin-bottom: -20px;
     padding: 2px 9px;
-    background: rgba(58, 46, 36, 0.46);
+    background: rgba(58, 46, 36, 0.54);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: rgba(255, 255, 255, 0.94);
-    font-size: 11px;
-    line-height: 1.3;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 10.5px;
+    line-height: 1.25;
     font-weight: 800;
   }
-  .modal-glass-pizza .ring-35 { width: min(90vw, 384px); height: min(90vw, 384px); }
-  .modal-glass-pizza .ring-30 { width: calc(min(90vw, 384px) * 0.857); height: calc(min(90vw, 384px) * 0.857); }
-  .modal-glass-pizza .ring-25 { width: calc(min(90vw, 384px) * 0.714); height: calc(min(90vw, 384px) * 0.714); }
+  .modal-glass-pizza .ring-35 { width: min(106vw, 444px); height: min(106vw, 444px); }
+  .modal-glass-pizza .ring-30 { width: calc(min(106vw, 444px) * 0.857); height: calc(min(106vw, 444px) * 0.857); }
+  .modal-glass-pizza .ring-25 { width: calc(min(106vw, 444px) * 0.714); height: calc(min(106vw, 444px) * 0.714); }
 
-  /* Strictly centered Pizza (50% 50% origin) matching 25 / 30 / 35 cm rings 1:1 */
+  /* Strictly centered oversized Dodo Pizza (50% 50% origin) matching 25 / 30 / 35 cm bottom arcs 1:1 */
   .modal-glass-pizza .pizza-stage-img {
-    width: calc(min(90vw, 384px) * 1.04);
-    height: calc(min(90vw, 384px) * 1.04);
+    width: calc(min(106vw, 444px) * 1.04);
+    height: calc(min(106vw, 444px) * 1.04);
     max-width: none;
     max-height: none;
     transform-origin: 50% 50%;
-    filter: drop-shadow(0 18px 28px rgba(40, 22, 8, 0.3));
+    filter: drop-shadow(0 18px 28px rgba(40, 22, 8, 0.32));
   }
   .modal-glass-pizza .pizza-stage-img.size-25 { transform: scale(0.714) rotate(-4deg); }
   .modal-glass-pizza .pizza-stage-img.size-30 { transform: scale(0.857) rotate(0deg); }
@@ -1379,8 +1395,8 @@ img { max-width: 100%; display: block; }
   .modal-glass-dodster .stage-live-pills { display: none; }
 
   .modal-glass-pizza .pizza-cheese-halo {
-    width: min(90vw, 384px);
-    height: min(90vw, 384px);
+    width: min(106vw, 444px);
+    height: min(106vw, 444px);
     max-width: none;
     max-height: none;
     transform-origin: 50% 50%;
