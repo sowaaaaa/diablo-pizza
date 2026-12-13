@@ -1324,32 +1324,53 @@ img { max-width: 100%; display: block; }
     z-index: 6;
   }
 
-  /* Hide desktop rings on mobile full-bleed hero to match real app */
-  .modal-glass-pizza .size-ring,
+  /* Show crisp Liquid Glass 25 / 30 / 35 cm size rings on mobile, hide desktop-only floating pills */
   .modal-glass-pizza .stage-live-pills { display: none; }
 
   .modal-glass-pizza .pizza-stage {
     width: 100%;
     height: 55dvh;
-    min-height: 390px;
-    align-items: flex-end;
-    padding-bottom: 24px;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 34px 0 18px;
   }
 
-  /* Larger dramatic Edge-to-Edge Pizza Zoom anchored near bottom crust (matching Dodo Screenshots 3 & 4!) */
-  .modal-glass-pizza .pizza-stage-img {
-    width: 98vw;
-    height: 98vw;
-    max-width: 440px;
-    max-height: 440px;
-    transform-origin: 50% 90%;
-    filter: drop-shadow(0 20px 30px rgba(40, 22, 8, 0.34));
+  .modal-glass-pizza .size-ring {
+    display: flex;
+    z-index: 1;
+    border: 1px solid rgba(255, 255, 255, 0.3);
   }
-  .modal-glass-pizza .pizza-stage-img.size-25 { transform: scale(0.95) rotate(-4deg); }
-  .modal-glass-pizza .pizza-stage-img.size-30 { transform: scale(1.16) rotate(0deg); }
-  .modal-glass-pizza .pizza-stage-img.size-35 { transform: scale(1.36) rotate(4deg); }
-  .modal-glass-pizza .pizza-stage-img.dough-thin.size-30 { transform: scale(1.09) rotate(-2deg); }
-  .modal-glass-pizza .pizza-stage-img.dough-thin.size-35 { transform: scale(1.26) rotate(2deg); }
+  .modal-glass-pizza .size-ring span {
+    margin-top: -11px;
+    padding: 2px 9px;
+    background: rgba(58, 46, 36, 0.46);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .modal-glass-pizza .ring-35 { width: min(90vw, 384px); height: min(90vw, 384px); }
+  .modal-glass-pizza .ring-30 { width: calc(min(90vw, 384px) * 0.857); height: calc(min(90vw, 384px) * 0.857); }
+  .modal-glass-pizza .ring-25 { width: calc(min(90vw, 384px) * 0.714); height: calc(min(90vw, 384px) * 0.714); }
+
+  /* Strictly centered Pizza (50% 50% origin) matching 25 / 30 / 35 cm rings 1:1 */
+  .modal-glass-pizza .pizza-stage-img {
+    width: calc(min(90vw, 384px) * 1.04);
+    height: calc(min(90vw, 384px) * 1.04);
+    max-width: none;
+    max-height: none;
+    transform-origin: 50% 50%;
+    filter: drop-shadow(0 18px 28px rgba(40, 22, 8, 0.3));
+  }
+  .modal-glass-pizza .pizza-stage-img.size-25 { transform: scale(0.714) rotate(-4deg); }
+  .modal-glass-pizza .pizza-stage-img.size-30 { transform: scale(0.857) rotate(0deg); }
+  .modal-glass-pizza .pizza-stage-img.size-35 { transform: scale(1.000) rotate(4deg); }
+  .modal-glass-pizza .pizza-stage-img.dough-thin.size-30 { transform: scale(0.805) rotate(-2deg); }
+  .modal-glass-pizza .pizza-stage-img.dough-thin.size-35 { transform: scale(0.942) rotate(2deg); }
 
   .modal-glass-pizza .slices-indicator-row { display: none; }
 
@@ -1357,15 +1378,15 @@ img { max-width: 100%; display: block; }
   .modal-glass-dodster .stage-live-pills { display: none; }
 
   .modal-glass-pizza .pizza-cheese-halo {
-    width: 96vw;
-    height: 96vw;
-    max-width: 432px;
-    max-height: 432px;
-    transform-origin: 50% 90%;
+    width: min(90vw, 384px);
+    height: min(90vw, 384px);
+    max-width: none;
+    max-height: none;
+    transform-origin: 50% 50%;
   }
-  .modal-glass-pizza .pizza-cheese-halo.size-25 { transform: scale(0.95); }
-  .modal-glass-pizza .pizza-cheese-halo.size-30 { transform: scale(1.16); }
-  .modal-glass-pizza .pizza-cheese-halo.size-35 { transform: scale(1.36); }
+  .modal-glass-pizza .pizza-cheese-halo.size-25 { transform: scale(0.714); }
+  .modal-glass-pizza .pizza-cheese-halo.size-30 { transform: scale(0.857); }
+  .modal-glass-pizza .pizza-cheese-halo.size-35 { transform: scale(1.000); }
 
   /* Full-bleed Mobile Shawarma Hero Photo */
   .modal-glass-dodster .dodster-stage {
