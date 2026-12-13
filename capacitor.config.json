@@ -1,0 +1,16 @@
+{
+  "appId": "com.diablo.pizza",
+  "appName": "ДИАБЛО",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#FFFFFF",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "LIGHT",
+      "backgroundColor": "#FFFFFF"
+    }
+  }
+}

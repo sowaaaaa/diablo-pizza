@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ДИАБЛО</string>
+    <string name="title_activity_main">ДИАБЛО</string>
+    <string name="package_name">com.diablo.pizza</string>
+    <string name="custom_url_scheme">com.diablo.pizza</string>
+</resources>
