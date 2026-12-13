@@ -1,0 +1,9 @@
+{
+  "name": "ДИАБЛО — Пицца и Додстеры",
+  "short_name": "ДИАБЛО",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FF6900",
+  "lang": "ru"
+}

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="manifest" href="manifest.json" />
+  <title>ДИАБЛО — Пицца и Додстеры</title>
+  <meta name="description" content="Пиццерия ДИАБЛО: пиццы на традиционном и тонком тесте, пицца из половинок и горячие додстеры из печи." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- DESKTOP HEADER -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="#top" class="brand" aria-label="ДИАБЛО — на главную">
+          <span class="brand-name">ДИАБЛО</span>
+        </a>
+
+        <div class="delivery-meta">
+          <div class="delivery-city">
+            <span>Доставка</span>
+            <button class="city-trigger" id="cityBtn" type="button">
+              Москва
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="delivery-stats">
+            <span>~30 мин</span>
+            <span class="dot">•</span>
+            <span class="rating-pill">4.9 <svg width="13" height="13" viewBox="0 0 24 24" fill="#FFB800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="header-phone">
+          <a href="tel:88003020060" class="phone-number">8 800 302-00-60</a>
+          <span class="phone-label">Ежедневно 09:00–23:00</span>
+        </div>
+        <button class="glass-pill-btn" id="promoHeaderBtn" type="button">Промокод</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE APP HEADER -->
+  <div class="mobile-app-header">
+    <div class="mobile-brand-row">
+      <a href="#top" class="mobile-brand-mini">
+        <span>ДИАБЛО</span>
+      </a>
+      <div class="segmented-control liquid-glass mobile-delivery-toggle" data-segmented>
+        <div class="segmented-thumb"></div>
+        <button type="button" class="segmented-btn active" data-mode="delivery">Доставка</button>
+        <button type="button" class="segmented-btn" data-mode="pickup">Самовывоз</button>
+      </div>
+    </div>
+    <button class="mobile-address-bar liquid-glass" id="mobileAddressBtn" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" stroke="#FF6900" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="#FF6900"/></svg>
+      <span class="mobile-address-text" id="mobileAddressLabel">ул. Большая Никитская, 24 · ~30 мин</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#8E94A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <!-- FLOATING LIQUID GLASS STICKY NAVIGATION -->
+  <nav class="sticky-nav" id="stickyNav" aria-label="Категории меню">
+    <div class="container">
+      <div class="sticky-nav-dock liquid-glass" data-glass-sheen>
+        <div class="nav-links-wrap">
+          <a href="#top" class="sticky-mini-logo" aria-label="Наверх">ДИАБЛО</a>
+          <div class="nav-links" id="navLinks">
+            <a href="#pizzas" class="nav-link active" data-section="pizzas">Пиццы</a>
+            <a href="#builders" class="nav-link" data-section="builders">Конструкторы</a>
+            <a href="#dodsters" class="nav-link" data-section="dodsters">Додстеры</a>
+          </div>
+        </div>
+
+        <button class="nav-cart-btn" id="openCartBtn" type="button">
+          <span>Корзина</span>
+          <span class="nav-cart-divider" id="navCartDivider" hidden></span>
+          <span class="nav-cart-count" id="navCartCount" hidden>0</span>
+          <svg class="nav-cart-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- STORIES CAROUSEL -->
+    <section class="section stories-section" aria-label="Подборки">
+      <div class="container">
+        <div class="stories-track" id="storiesTrack"></div>
+      </div>
+    </section>
+
+    <!-- FREQUENTLY ORDERED -->
+    <section class="section popular-section">
+      <div class="container">
+        <div class="section-head compact">
+          <h2 class="section-title-sm">Часто берут</h2>
+        </div>
+        <div class="popular-track" id="popularTrack"></div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE BUILDERS SPOTLIGHT -->
+    <section class="section builders-section" id="builders">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Конструкторы</h2>
+            <p class="section-sub">Соберите пиццу из двух половинок или настройте додстер по составу</p>
+          </div>
+        </div>
+
+        <div class="builder-hero-grid">
+          <article class="builder-hero-card builder-card-pizza" id="openHalvesHero" data-glass-sheen role="button" tabindex="0">
+            <div class="builder-hero-copy">
+              <span class="hero-pill">30 или 35 см</span>
+              <h3>Пицца из половинок</h3>
+              <p>Два разных вкуса в одной пицце. Выберите левую и правую части, размер и тесто.</p>
+              <span class="hero-cta">
+                Собрать пиццу
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div class="builder-hero-visual halves-preview-stage" aria-hidden="true">
+              <div class="split-disc">
+                <img src="assets/images/pizza-diablo.webp" alt="" class="split-half-left" />
+                <img src="assets/images/pizza-pesto.webp" alt="" class="split-half-right" />
+                <span class="split-seam"></span>
+              </div>
+              <span class="floating-badge liquid-glass fb-1">Диабло</span>
+              <span class="floating-badge liquid-glass fb-2">Песто</span>
+            </div>
+          </article>
+
+          <article class="builder-hero-card builder-card-dodster" id="openDodsterHero" data-glass-sheen role="button" tabindex="0">
+            <div class="builder-hero-copy">
+              <span class="hero-pill hero-pill-dark">Из печи</span>
+              <h3>Додстеры</h3>
+              <p>Острый и классический из печи. Можно дополнить добавками по вкусу.</p>
+              <span class="hero-cta">
+                Выбрать додстер
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div class="builder-hero-visual dodster-preview-stage" aria-hidden="true">
+              <img src="assets/images/dodster-classic.webp" alt="" class="dodster-hero-img" />
+              <div class="mini-layer-chips">
+                <span class="liquid-glass">Классический</span>
+                <span class="liquid-glass">Острый</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIZZAS MENU -->
+    <section class="section menu-section" id="pizzas">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Пиццы</h2>
+          <div class="filter-pills" id="pizzaFilters" role="tablist" aria-label="Фильтр пицц">
+            <button type="button" class="filter-pill active" data-filter="all">Все</button>
+            <button type="button" class="filter-pill" data-filter="meat">Мясные</button>
+            <button type="button" class="filter-pill" data-filter="cheese">Сырные</button>
+            <button type="button" class="filter-pill" data-filter="spicy">Острые</button>
+          </div>
+        </div>
+        <div class="product-grid" id="pizzasGrid"></div>
+      </div>
+    </section>
+
+    <!-- DODSTERS MENU -->
+    <section class="section menu-section" id="dodsters">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Додстеры</h2>
+            <p class="section-sub">Острый и классический из печи — можно дополнить добавками по вкусу</p>
+          </div>
+        </div>
+        <div class="product-grid product-grid-2" id="dodstersGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CLEAN MINIMAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-minimal">
+      <div class="footer-brand-line">
+        <div>
+          <strong>ДИАБЛО</strong>
+          <span>Москва · Ежедневно 09:00–23:00</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#pizzas">Пиццы</a>
+        <a href="#builders" data-open-halves>Половинки</a>
+        <a href="#dodsters">Додстеры</a>
+        <a href="tel:88003020060">8 800 302-00-60</a>
+      </div>
+      <div class="footer-copy">© 2026 ДИАБЛО</div>
+    </div>
+  </footer>
+
+  <!-- MOBILE FLOATING CART BAR & LIQUID GLASS TAB BAR -->
+  <div class="mobile-cart-float" id="mobileCartFloat" hidden>
+    <button type="button" class="mobile-cart-pill" id="mobileCartPillBtn">
+      <span class="mobile-cart-badge" id="mobileCartFloatCount">1</span>
+      <span class="mobile-cart-label">Корзина</span>
+      <span class="mobile-cart-total" id="mobileCartFloatTotal">849 ₽</span>
+    </button>
+  </div>
+
+  <nav class="mobile-tab-bar liquid-glass" aria-label="Навигация приложения">
+    <a href="#pizzas" class="tab-item active" data-tab="menu">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 3L3 20l9-2 9 2-9-17z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="9.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="15" r="1.2" fill="currentColor"/></svg>
+      <span>Пиццы</span>
+    </a>
+    <button type="button" class="tab-item" data-tab="halves" id="tabHalvesBtn">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/><path d="M12 3v18" stroke="currentColor" stroke-width="1.9" stroke-dasharray="2.5 2.5"/></svg>
+      <span>Половинки</span>
+    </button>
+    <button type="button" class="tab-item" data-tab="dodster" id="tabDodsterBtn">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="6" y="3" width="12" height="18" rx="6" stroke="currentColor" stroke-width="1.9"/><path d="M6 10l12 4M6 14l12-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Додстеры</span>
+    </button>
+    <button type="button" class="tab-item" data-tab="cart" id="tabCartBtn">
+      <span class="tab-icon-wrap">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M6 6h15l-1.5 8.5a2 2 0 0 1-2 1.5H9.2a2 2 0 0 1-2-1.6L5 3H2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
+        <span class="tab-badge" id="mobileTabCartBadge" hidden>0</span>
+      </span>
+      <span>Корзина</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. PIZZA CONFIGURATOR MODAL (DESKTOP 2-COL + MOBILE FULL-BLEED LIQUID GLASS APP) -->
+  <div class="modal-backdrop" id="pizzaModal" hidden aria-modal="true" role="dialog" aria-labelledby="pizzaModalTitle">
+    <div class="modal-dialog modal-configurator modal-glass-pizza" id="pizzaModalDialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+
+      <!-- Mobile sticky top title bar (appears on scroll like iOS app) -->
+      <div class="mobile-sticky-title" id="pizzaMobileTopTitle">
+        <strong id="pizzaMobileTopName">Мясной микс</strong>
+        <span id="pizzaMobileTopSize">30 см</span>
+      </div>
+
+      <div class="config-visual-col mobile-sticky-hero" id="pizzaHeroCol">
+        <div class="pizza-stage" id="pizzaStage">
+          <div class="size-ring ring-35" aria-hidden="true"><span>35 см</span></div>
+          <div class="size-ring ring-30" aria-hidden="true"><span>30 см</span></div>
+          <div class="size-ring ring-25" aria-hidden="true"><span>25 см</span></div>
+          <div class="pizza-cheese-halo" id="pizzaCheeseHalo" aria-hidden="true"></div>
+          <img id="pizzaModalImg" src="" alt="" class="pizza-stage-img size-30 dough-traditional" />
+          <svg class="pizza-slice-overlay size-30 dough-traditional" id="pizzaSliceLines" viewBox="0 0 200 200" aria-hidden="true"></svg>
+        </div>
+
+        <!-- Mobile floating 'Изменить состав' pill tucked under pizza rim -->
+        <button type="button" class="mobile-edit-pill" id="pizzaEditIngredientsBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Изменить состав</span>
+        </button>
+
+        <!-- Clean non-overlapping live summary & removable added-topping pills BELOW rings -->
+        <div class="stage-live-pills" id="pizzaStagePills"></div>
+      </div>
+
+      <div class="config-controls-col">
+        <div class="config-scroll" id="pizzaConfigScroll">
+          <div class="mobile-hero-intro">
+            <div class="config-title-row">
+              <h3 id="pizzaModalTitle">Мясной микс</h3>
+            </div>
+            <p class="mobile-hero-desc" id="pizzaModalDesc"></p>
+            <p class="config-meta" id="pizzaModalMeta">30 см, традиционное тесто, 690 г</p>
+          </div>
+
+          <!-- Size switcher -->
+          <div class="segmented-control liquid-glass size-segmented" id="pizzaSizeControl">
+            <div class="segmented-thumb"></div>
+            <button type="button" class="segmented-btn" data-size="25">25 см</button>
+            <button type="button" class="segmented-btn active" data-size="30">30 см</button>
+            <button type="button" class="segmented-btn" data-size="35">35 см</button>
+          </div>
+          <div class="slices-indicator-row" id="pizzaSlicesRow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3L4 20l8-2.5L20 20 12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span id="pizzaSlicesLabel">8 кусочков</span>
+          </div>
+
+          <!-- Dough switcher -->
+          <div class="dough-label-row">
+            <span class="config-sublabel">Тесто</span>
+            <span class="dough-note" id="pizzaDoughNote"></span>
+          </div>
+          <div class="dough-pills-row" id="pizzaDoughControl">
+            <button type="button" class="dough-pill active" data-dough="traditional">
+              <span class="slice-icon" aria-hidden="true">
+                <svg width="26" height="16" viewBox="0 0 28 16" fill="none">
+                  <path d="M2 7.5C2 5.2 3.8 3.6 6.4 3.6H9C10 3.6 10.6 4.4 10.9 5L26 7.5L10.8 11.4C9.5 11.8 8.1 12.2 6.4 12.2C3.8 12.2 2 10.3 2 7.5Z" fill="#E9B26B"/>
+                  <path d="M10.5 5.4L25.5 7.5L10.5 9.8V5.4Z" fill="#FFF1C2"/>
+                  <ellipse cx="6.2" cy="7.8" rx="3.8" ry="3.8" fill="#D98B3A"/>
+                </svg>
+              </span>
+              <span>Традиционное</span>
+            </button>
+            <button type="button" class="dough-pill" data-dough="thin">
+              <span class="slice-icon" aria-hidden="true">
+                <svg width="26" height="16" viewBox="0 0 28 16" fill="none">
+                  <path d="M2 8.2C2 7.1 3 6.5 4.8 6.5L26 8L4.8 10.6C3 10.6 2 9.7 2 8.2Z" fill="#D99646"/>
+                  <path d="M5.5 7.1L25.2 8L5.5 9.2V7.1Z" fill="#FFF3C8"/>
+                </svg>
+              </span>
+              <span>Тонкое</span>
+            </button>
+          </div>
+
+          <!-- Liquid Glass Ingredients Zone (glides OVER blurred hero pizza on mobile) -->
+          <div class="glass-ingredients-zone" id="pizzaIngredientsAnchor">
+            <div class="ingredients-zone-block">
+              <div class="addons-header">
+                <h4>Убрать из состава</h4>
+              </div>
+              <div class="removable-ingredients" id="pizzaRemovableList"></div>
+            </div>
+
+            <div class="addons-block">
+              <div class="addons-header">
+                <h4>Добавить по вкусу</h4>
+                <span class="addons-selected-count" id="pizzaAddonsCount"></span>
+              </div>
+              <div class="addons-grid" id="pizzaAddonsGrid"></div>
+            </div>
+
+            <!-- «О продукте» Frosted Glass BJU Card -->
+            <div class="about-product-section">
+              <h4>О продукте</h4>
+              <div class="bju-glass-card">
+                <div class="bju-mode-pills" id="pizzaBjuToggle">
+                  <button type="button" class="bju-pill active" data-bju="100g">На 100 г</button>
+                  <button type="button" class="bju-pill" data-bju="whole">Вся пицца</button>
+                </div>
+                <div class="bju-metrics-grid" id="pizzaBjuMetrics"></div>
+                <div class="bju-weight-line" id="pizzaBjuWeight">690 г · традиционное тесто</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="config-footer">
+          <button type="button" class="btn-dodo-primary btn-full mobile-floating-price-btn" id="pizzaAddCartBtn">
+            + 849 ₽
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. HALF & HALF PIZZA BUILDER MODAL -->
+  <div class="modal-backdrop" id="halvesModal" hidden aria-modal="true" role="dialog" aria-labelledby="halvesModalTitle">
+    <div class="modal-dialog modal-configurator modal-halves">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="config-visual-col">
+        <div class="halves-stage-head">
+          <div class="half-slot-pill active" id="halfSlotLeft">
+            <small>Левая половинка</small>
+            <strong id="halfLeftName">Диабло</strong>
+          </div>
+          <span class="half-plus">+</span>
+          <div class="half-slot-pill" id="halfSlotRight">
+            <small>Правая половинка</small>
+            <strong id="halfRightName">Песто</strong>
+          </div>
+        </div>
+
+        <div class="pizza-stage halves-stage">
+          <div class="size-ring ring-35" aria-hidden="true"></div>
+          <div class="size-ring ring-30" aria-hidden="true"></div>
+          <div class="halves-disc-wrap size-35 dough-traditional" id="halvesDiscWrap">
+            <img id="halvesLeftImg" src="" alt="" class="half-img-left" />
+            <img id="halvesRightImg" src="" alt="" class="half-img-right" />
+            <span class="halves-divider-line"></span>
+          </div>
+        </div>
+
+        <div class="halves-controls-inline">
+          <div class="segmented-control liquid-glass" id="halvesSizeControl">
+            <div class="segmented-thumb"></div>
+            <button type="button" class="segmented-btn" data-size="30">30 см</button>
+            <button type="button" class="segmented-btn active" data-size="35">35 см</button>
+          </div>
+          <div class="segmented-control liquid-glass" id="halvesDoughControl">
+            <div class="segmented-thumb"></div>
+            <button type="button" class="segmented-btn active" data-dough="traditional">Традиционное</button>
+            <button type="button" class="segmented-btn" data-dough="thin">Тонкое</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-controls-col">
+        <div class="config-scroll">
+          <h3 id="halvesModalTitle">Пицца из половинок</h3>
+          <p class="config-meta" id="halvesModalMeta">Выберите два вкуса, размер и тесто</p>
+
+          <div class="segmented-control liquid-glass side-picker-toggle" id="halvesSidePicker">
+            <div class="segmented-thumb"></div>
+            <button type="button" class="segmented-btn active" data-side="left">Левая половина</button>
+            <button type="button" class="segmented-btn" data-side="right">Правая половина</button>
+          </div>
+
+          <div class="halves-grid" id="halvesOptionsGrid"></div>
+        </div>
+
+        <div class="config-footer">
+          <button type="button" class="btn-dodo-primary btn-full" id="halvesAddCartBtn">
+            + 984 ₽ · В корзину
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. DODSTER MODAL (CLASSIC & SPICY ONLY, ADDONS ONLY — NO REMOVAL / NO CUSTOM WRAPS) -->
+  <div class="modal-backdrop" id="dodsterModal" hidden aria-modal="true" role="dialog" aria-labelledby="dodsterModalTitle">
+    <div class="modal-dialog modal-configurator modal-dodster modal-glass-dodster" id="dodsterModalDialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+
+      <!-- Mobile sticky top title bar -->
+      <div class="mobile-sticky-title" id="dodsterMobileTopTitle">
+        <strong id="dodsterMobileTopName">Острый Додстер</strong>
+        <span id="dodsterMobileTopSize">Стандарт</span>
+      </div>
+
+      <div class="config-visual-col dodster-visual-col mobile-sticky-hero" id="dodsterHeroCol">
+        <div class="dodster-stage">
+          <div class="dodster-glow" id="dodsterGlow"></div>
+          <img id="dodsterModalImg" src="" alt="" class="dodster-stage-img" />
+          <img id="dodsterMobileHeroImg" src="assets/images/dodster-spicy-hero.webp" alt="" class="dodster-mobile-hero-photo" />
+        </div>
+
+        <button type="button" class="mobile-edit-pill" id="dodsterEditIngredientsBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <span>Добавить по вкусу</span>
+        </button>
+
+        <div class="stage-live-pills" id="dodsterStagePills"></div>
+      </div>
+
+      <div class="config-controls-col">
+        <div class="config-scroll" id="dodsterConfigScroll">
+          <div class="mobile-hero-intro">
+            <div class="config-title-row">
+              <h3 id="dodsterModalTitle">Острый Додстер</h3>
+            </div>
+            <p class="mobile-hero-desc" id="dodsterModalDesc"></p>
+            <p class="config-meta" id="dodsterModalMeta">Стандарт · 190 г</p>
+          </div>
+
+          <div class="dodster-base-desc" id="dodsterDesktopDesc"></div>
+
+          <div class="glass-ingredients-zone" id="dodsterIngredientsAnchor">
+            <div class="addons-block">
+              <div class="addons-header">
+                <h4>Добавить по вкусу</h4>
+                <span class="addons-selected-count" id="dodsterAddonsCount"></span>
+              </div>
+              <div class="addons-grid" id="dodsterAddonsGrid"></div>
+            </div>
+
+            <div class="about-product-section">
+              <h4>О продукте</h4>
+              <div class="bju-glass-card">
+                <div class="bju-mode-pills" id="dodsterBjuToggle">
+                  <button type="button" class="bju-pill active" data-dbju="whole">Весь продукт</button>
+                  <button type="button" class="bju-pill" data-dbju="100g">На 100 г</button>
+                </div>
+                <div class="bju-metrics-grid" id="dodsterBjuMetrics"></div>
+                <div class="bju-weight-line" id="dodsterBjuWeight">190 г · стандарт</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="config-footer">
+          <button type="button" class="btn-dodo-primary btn-full mobile-floating-price-btn" id="dodsterAddCartBtn">
+            + 239 ₽
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. STORY VIEWER MODAL -->
+  <div class="modal-backdrop story-backdrop" id="storyModal" hidden aria-modal="true" role="dialog">
+    <div class="story-viewer">
+      <div class="story-progress-bars" id="storyProgressBars"></div>
+      <button type="button" class="story-close" data-close-modal aria-label="Закрыть историю">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+      <div class="story-tap-zones">
+        <button type="button" class="story-zone-prev" id="storyPrevBtn" aria-label="Предыдущая"></button>
+        <button type="button" class="story-zone-next" id="storyNextBtn" aria-label="Следующая"></button>
+      </div>
+      <div class="story-media-bg" id="storyMediaBg"></div>
+      <div class="story-overlay-content">
+        <span class="story-tag" id="storyTag"></span>
+        <h3 id="storyTitle"></h3>
+        <p id="storyDesc"></p>
+        <button type="button" class="btn-dodo-primary btn-full" id="storyCtaBtn">Открыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. CART DRAWER -->
+  <div class="drawer-backdrop" id="cartDrawer" hidden aria-modal="true" role="dialog" aria-label="Корзина">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <div>
+          <h3 id="cartHeaderTitle">Корзина</h3>
+          <span class="cart-header-sub" id="cartHeaderSub">Доставка ~30 мин</span>
+        </div>
+        <button type="button" class="modal-close cart-close-btn" id="closeCartBtn" aria-label="Закрыть корзину">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="cart-body" id="cartBody"></div>
+
+      <div class="cart-footer" id="cartFooter" hidden>
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="Промокод (DIABLO20)" autocomplete="off" />
+          <button type="button" id="applyPromoBtn">Применить</button>
+        </div>
+        <div class="promo-applied" id="promoApplied" hidden></div>
+
+        <div class="cart-summary-lines">
+          <div class="summary-line">
+            <span id="summaryItemsLabel">1 товар</span>
+            <span id="summarySubtotal">0 ₽</span>
+          </div>
+          <div class="summary-line" id="summaryDiscountRow" hidden>
+            <span>Скидка по промокоду</span>
+            <span class="text-green" id="summaryDiscount">−0 ₽</span>
+          </div>
+          <div class="summary-line">
+            <span>Доставка</span>
+            <span class="text-green">Бесплатно</span>
+          </div>
+          <div class="summary-total">
+            <span>Итого</span>
+            <strong id="summaryTotal">0 ₽</strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn-dodo-primary btn-full" id="checkoutBtn">
+          Оформить заказ
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. LIVE KITCHEN TRACKER MODAL -->
+  <div class="modal-backdrop" id="orderModal" hidden aria-modal="true" role="dialog" aria-labelledby="orderModalTitle">
+    <div class="modal-dialog modal-order">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="order-success-badge">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="order-number-pill" id="orderNumberPill">Заказ #482</span>
+      <h3 id="orderModalTitle">Заказ принят</h3>
+      <p class="order-sub">Этапы приготовления обновляются автоматически</p>
+
+      <div class="order-tracker" id="orderTracker">
+        <div class="tracker-step active" data-step="0">
+          <span class="tracker-dot"></span>
+          <strong>Принят</strong>
+          <small>Заказ передан на кухню</small>
+        </div>
+        <div class="tracker-step" data-step="1">
+          <span class="tracker-dot"></span>
+          <strong>Сборка</strong>
+          <small>Раскатываем тесто и добавляем начинку</small>
+        </div>
+        <div class="tracker-step" data-step="2">
+          <span class="tracker-dot"></span>
+          <strong>В печи</strong>
+          <small>Выпекается при 250 °C</small>
+        </div>
+        <div class="tracker-step" data-step="3">
+          <span class="tracker-dot"></span>
+          <strong>Курьер в пути</strong>
+          <small>Скоро будет у двери</small>
+        </div>
+      </div>
+
+      <button type="button" class="btn-dodo-primary btn-full" data-close-modal>Вернуться в меню</button>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
