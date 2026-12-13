@@ -811,7 +811,7 @@
 
     if (count === 0) {
       $('#cartHeaderTitle').textContent = 'Корзина';
-      $('#cartHeaderSub').textContent = 'Выберите пиццу или додстер';
+      $('#cartHeaderSub').textContent = 'Выберите пиццу или шаурму';
       footer.hidden = true;
       body.innerHTML = `
         <div class="cart-empty">
@@ -819,7 +819,7 @@
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 3L3 20l9-2 9 2-9-17z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
           </div>
           <h4>Корзина пуста</h4>
-          <p>Добавьте пиццу или соберите додстер из меню.</p>
+          <p>Добавьте пиццу или шаурму из меню.</p>
           <button type="button" class="btn-dodo-primary" id="cartEmptyGoMenu">Открыть меню</button>
         </div>`;
       $('#cartEmptyGoMenu').addEventListener('click', closeAllModals);
@@ -860,7 +860,7 @@
         .join('') +
       `
       <div class="cart-upsell">
-        <h5>Добавить додстер?</h5>
+        <h5>Добавить шаурму?</h5>
         <div class="upsell-track">
           ${upsells
             .map(

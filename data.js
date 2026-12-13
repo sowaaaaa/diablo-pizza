@@ -184,11 +184,11 @@ const DIABLO_DATA = {
   dodstersMenu: [
     {
       id: 'dodster-spicy',
-      name: 'Острый Додстер',
+      name: 'Острая шаурма',
       desc: 'Острый цыплёнок, халапеньо, томаты, моцарелла и соус барбекю',
       img: 'assets/images/dodster-spicy.webp',
       heroImg: 'assets/images/dodster-spicy-hero.webp',
-      tag: { label: 'Острый', cls: 'tag-spicy' },
+      tag: { label: 'Острая', cls: 'tag-spicy' },
       basePrice: 239,
       weight: 190,
       kcalPer100: 198.0,
@@ -198,7 +198,7 @@ const DIABLO_DATA = {
     },
     {
       id: 'dodster-classic',
-      name: 'Классический Додстер',
+      name: 'Классическая шаурма',
       desc: 'Цыплёнок, томаты, моцарелла и соус ранч',
       img: 'assets/images/dodster-classic.webp',
       heroImg: 'assets/images/dodster-classic.webp',
@@ -245,10 +245,10 @@ const DIABLO_DATA = {
     {
       id: 'st-dodster',
       badge: 'Из печи',
-      title: 'Острый Додстер',
+      title: 'Острая шаурма',
       desc: 'Острый цыплёнок, халапеньо, томаты, моцарелла и соус барбекю.',
       bg: 'assets/images/dodster-spicy-hero.webp',
-      cta: 'Выбрать додстер',
+      cta: 'Выбрать шаурму',
       action: { type: 'dodster', id: 'dodster-spicy' }
     }
   ],
