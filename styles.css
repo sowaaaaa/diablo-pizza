@@ -575,7 +575,7 @@ img { max-width: 100%; display: block; }
   padding: 26px 28px 20px;
 }
 
-/* Concentric Size Guide Rings — 100% Unobstructed */
+/* Clean Pizza Stage (no dashed rings) */
 .pizza-stage {
   position: relative;
   width: 386px;
@@ -584,30 +584,6 @@ img { max-width: 100%; display: block; }
   align-items: center;
   justify-content: center;
 }
-
-.size-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(12, 12, 24, 0.14);
-  pointer-events: none;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-}
-
-.size-ring span {
-  margin-top: -10px;
-  padding: 1px 8px;
-  border-radius: 99px;
-  background: #FFFBF8;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-muted);
-}
-
-.ring-35 { width: 372px; height: 372px; }
-.ring-30 { width: 316px; height: 316px; }
-.ring-25 { width: 262px; height: 262px; }
 
 .pizza-cheese-halo {
   position: absolute;

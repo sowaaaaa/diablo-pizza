@@ -357,21 +357,6 @@
     });
   }
 
-  function renderSliceLines(svgEl, slicesCount) {
-    if (!svgEl) return;
-    const cuts = slicesCount / 2; // 6->3 lines, 8->4 lines, 10->5 lines
-    const lines = [];
-    for (let i = 0; i < cuts; i++) {
-      const angle = (i * Math.PI) / cuts;
-      const dx = Math.cos(angle) * 94;
-      const dy = Math.sin(angle) * 94;
-      lines.push(
-        `<line x1="${(100 - dx).toFixed(1)}" y1="${(100 - dy).toFixed(1)}" x2="${(100 + dx).toFixed(1)}" y2="${(100 + dy).toFixed(1)}" stroke="rgba(255,255,255,0.75)" stroke-width="1.35" stroke-dasharray="3 3"/>`
-      );
-    }
-    svgEl.innerHTML = lines.join('');
-  }
-
   /* ==================== 1. PIZZA CONFIGURATOR ==================== */
   function openPizzaModal(pizzaId) {
     const pizza = DIABLO_DATA.pizzas.find((p) => p.id === pizzaId);
