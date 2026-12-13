@@ -1192,8 +1192,10 @@ img { max-width: 100%; display: block; }
 
   .product-card-bottom {
     justify-content: flex-start;
+    gap: 0;
     margin-top: auto;
   }
+  .product-price-wrap,
   .product-price { display: none; }
   .btn-dodo-soft {
     padding: 7px 14px;
@@ -1203,6 +1205,16 @@ img { max-width: 100%; display: block; }
     color: #FFFFFF;
   }
   .btn-dodo-soft:active { background: #32323C; }
+
+  /* Open mobile app directly into the 2-column dark Dodo Pizza Catalog! */
+  main { display: flex; flex-direction: column; }
+  #pizzas { order: 1; padding-top: 4px; }
+  #pizzas .section-head { margin-bottom: 14px; }
+  #pizzas .section-title { display: none; }
+  #dodsters { order: 2; }
+  #builders { order: 3; }
+  .stories-section { order: 4; }
+  .popular-section { order: 5; }
 
   /* Minimal Dark Footer on Mobile */
   .site-footer {
@@ -1224,10 +1236,13 @@ img { max-width: 100%; display: block; }
     border-radius: 0;
     overflow-y: auto;
     overflow-x: hidden;
+    scrollbar-width: none;
     background: linear-gradient(180deg, #C2AC96 0%, #B39C86 48%, #9E8772 100%);
     -webkit-overflow-scrolling: touch;
     animation: slideUpFull 0.28s var(--ease-smooth);
   }
+  .modal-glass-pizza::-webkit-scrollbar,
+  .modal-glass-dodster::-webkit-scrollbar { display: none; }
 
   @keyframes slideUpFull {
     from { transform: translateY(100%); }
